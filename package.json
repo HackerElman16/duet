@@ -1,0 +1,37 @@
+{
+  "name": "duet-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Duet — unified CLI for Claude + Gemini with file/shell/MCP access",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "bin": {
+    "duet": "packages/cli/bin/duet.js"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/cli",
+    "start": "node packages/cli/bin/duet.js",
+    "clean": "rm -rf packages/*/dist packages/*/.tsbuildinfo"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.2",
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5",
+    "vitest": "^1.4.0"
+  }
+}
